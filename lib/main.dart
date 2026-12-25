@@ -83,7 +83,7 @@ void main() async {
   InterstitialManager.instance.configure(
     maxPerDay: 1000,
     showChance: 1,
-    cooldownMinutes: 10,
+    cooldownMinutes: 0,
   );
 
   InterstitialManager.instance.preload();
@@ -108,29 +108,57 @@ class _AppState extends State<App> {
   ThemeMode themeMode = ThemeMode.system;
   late bool isDarkMode;
   late String systemLanguage;
+  Future<bool>? _loadFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    Get.put(UserController());
+    Get.put(SettingController(), permanent: true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    Get.put(UserController());
-
-    final controller = Get.put(SettingController(), permanent: true);
+    final controller = Get.find<SettingController>();
     if (controller.systemLocale == null) {
       return loadingMaterialApp(context);
     }
 
     final effectiveLocale = controller.systemLocale!;
     final langCode = normalizeLang(effectiveLocale);
+    _loadFuture ??= loadData(langCode);
 
     return FutureBuilder(
-      future: loadData(langCode),
+      future: _loadFuture,
       builder: (context, snapshat) {
+        if (snapshat.hasError) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            home: Scaffold(
+              body: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('데이터를 불러오지 못했습니다.'),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          _loadFuture = loadData(langCode);
+                        });
+                      },
+                      child: const Text('다시 시도'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
         if (snapshat.hasData == true) {
           return GetMaterialApp(
             builder: (context, child) {
-              final mediaQuery = MediaQuery.of(context);
-              return MediaQuery(
-                data: mediaQuery.copyWith(textScaleFactor: 0.85),
-                child: child!,
-              );
+              return child!;
             },
             debugShowCheckedModeBanner: false,
             initialRoute: HomeScreen.name,
@@ -290,7 +318,3 @@ class _AppState extends State<App> {
     );
   }
 }
-
-
-// en [3035, 1727, 1692, 573, 657], grammarScores: [243, 195, 182, 130, 80], kangiScores: [951, 695, 184, 36, 81, 217]
-// ko [3195, 2586, 1537, 1018, 741], grammarScores: [213, 174, 144, 49, 19], kangiScores: [951, 695, 184, 36, 81, 217]

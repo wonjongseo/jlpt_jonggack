@@ -17,109 +17,179 @@ class KangiQuestionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 15),
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-      decoration: BoxDecoration(
-        color: SettingController.to.blackOrWhite,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(25),
-          topRight: Radius.circular(25),
-        ),
-      ),
-      child: Column(
-        children: [
-          Text(
-            question.question.word,
-            style: Theme.of(context).textTheme.titleLarge!.copyWith(
-              fontSize: 30,
-              fontWeight: FontWeight.w500,
-              fontFamily: AppFonts.japaneseFont,
-            ),
-          ),
-          SizedBox(height: 20),
-          if (controller.isSubjective) ...[
-            SizedBox(height: 10),
-            Form(
-              key: controller.formKey,
-              child: Column(
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 8, bottom: 4),
-                        child: Text(
-                          AppString.kangiKanji.tr,
-                          style: TextStyle(fontWeight: FontWeight.w500),
-                        ),
-                      ),
-                      KangiTestTextInputField(
-                        tec: controller.kangiTec,
-                        isPressedNext: controller.isPressedNext,
-                        isCorrect: controller.isAnswered1,
-                      ),
-                    ],
+    final readings = question.question.yomikata.split('@');
+    if (question.question.mean == '-' && controller.kangiTec.text.isEmpty) {
+      controller.kangiTec.text = '-';
+    }
+    if (readings[0] == '-' && controller.undocTec.text.isEmpty) {
+      controller.undocTec.text = '-';
+    }
+    if (readings[1] == '-' && controller.hundocTec.text.isEmpty) {
+      controller.hundocTec.text = '-';
+    }
+    controller.autoSubmitIfNotApplicable(question);
+    return LayoutBuilder(
+      builder:
+          (context, constraints) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 20,
+                ),
+                decoration: BoxDecoration(
+                  color: SettingController.to.blackOrWhite,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(25),
+                    topRight: Radius.circular(25),
                   ),
-
-                  SizedBox(height: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 8, bottom: 4),
-                        child: Text(
-                          '음독',
-                          style: TextStyle(fontWeight: FontWeight.w500),
-                        ),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      question.question.word,
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w500,
+                        fontFamily: AppFonts.japaneseFont,
                       ),
-
-                      KangiTestTextInputField(
-                        tec: controller.undocTec,
-                        isPressedNext: controller.isPressedNext,
-                        isCorrect: controller.isAnswered3,
+                    ),
+                    SizedBox(height: 20),
+                    if (controller.isSubjective) ...[
+                      _subject(),
+                    ] else
+                      Row(
+                        children: [
+                          if (controller.currentStage == 1)
+                            Expanded(child: _selectKangi()),
+                          if (controller.currentStage == 2)
+                            Expanded(child: _selectUndoc()),
+                          if (controller.currentStage == 3)
+                            Expanded(child: _selectHundoc()),
+                        ],
                       ),
-                    ],
-                  ),
-                  SizedBox(height: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 8, bottom: 4),
-                        child: Text(
-                          '훈독',
-                          style: TextStyle(fontWeight: FontWeight.w500),
-                        ),
-                      ),
-                      KangiTestTextInputField(
-                        tec: controller.hundocTec,
-                        isPressedNext: controller.isPressedNext,
-                        isCorrect: controller.isAnswered3,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  BottomBtn(
-                    label: AppString.next.tr,
-                    onTap: () {
-                      controller.onNextButton(question);
-                    },
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ] else
-            Row(
+          ),
+    );
+  }
+
+  Form _subject() {
+    return Form(
+      key: GlobalObjectKey(question),
+      child: Column(
+        children: [
+          if (controller.currentStage >= 1)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (controller.currentStage == 1)
-                  Expanded(child: _selectKangi()),
-                if (controller.currentStage == 2)
-                  Expanded(child: _selectUndoc()),
-                if (controller.currentStage == 3)
-                  Expanded(child: _selectHundoc()),
+                Padding(
+                  padding: const EdgeInsets.only(left: 8, bottom: 4),
+                  child: Text(
+                    AppString.kangiKanji.tr,
+                    style: TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                ),
+                KangiTestTextInputField(
+                  tec: controller.kangiTec,
+                  isPressedNext:
+                      controller.isAnswered1 || controller.subjectivePartial1,
+                  isCorrect: controller.subjectiveCorrect1,
+                  focusNode: controller.kangiFocusNode,
+                  readOnly: controller.currentStage > 1,
+                  correctAnswer: question.question.mean,
+                  feedback:
+                      controller.currentStage == 1
+                          ? controller.subjectiveFeedback
+                          : null,
+                        showCorrectAnswer: true,
+                        disabled: question.question.mean == '-',
+                  isPartial: controller.subjectivePartial1,
+                  onSubmitted: (_) => controller.onNextButton(question),
+                ),
               ],
             ),
+
+          if (controller.currentStage >= 2) ...[
+            SizedBox(height: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 8, bottom: 4),
+                  child: Text(
+                    AppString.undoc.tr,
+                    style: TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                ),
+
+                KangiTestTextInputField(
+                  tec: controller.undocTec,
+                  isPressedNext:
+                      controller.isAnswered2 || controller.subjectivePartial2,
+                  isCorrect: controller.subjectiveCorrect2,
+                  focusNode: controller.undocFocusNode,
+                  readOnly: controller.currentStage > 2,
+                  correctAnswer: question.question.yomikata.split('@')[0],
+                  feedback:
+                      controller.currentStage == 2
+                          ? controller.subjectiveFeedback
+                          : null,
+                        showCorrectAnswer: true,
+                        disabled:
+                            question.question.yomikata.split('@')[0] == '-',
+                  isPartial: controller.subjectivePartial2,
+                  onSubmitted: (_) => controller.onNextButton(question),
+                ),
+              ],
+            ),
+          ],
+          if (controller.currentStage >= 3) ...[
+            SizedBox(height: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 8, bottom: 4),
+                  child: Text(
+                    AppString.hundoc.tr,
+                    style: TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                ),
+                KangiTestTextInputField(
+                  tec: controller.hundocTec,
+                  isPressedNext:
+                      controller.isAnswered3 || controller.subjectivePartial3,
+                  isCorrect: controller.subjectiveCorrect3,
+                  focusNode: controller.hundocFocusNode,
+                  readOnly: false,
+                  correctAnswer: question.question.yomikata.split('@')[1],
+                  feedback:
+                      controller.currentStage == 3
+                          ? controller.subjectiveFeedback
+                          : null,
+                        showCorrectAnswer: true,
+                        disabled:
+                            question.question.yomikata.split('@')[1] == '-',
+                  isPartial: controller.subjectivePartial3,
+                  onSubmitted: (_) => controller.onNextButton(question),
+                ),
+              ],
+            ),
+          ],
+          if (!(controller.currentStage == 3 && controller.isAnswered3)) ...[
+            SizedBox(height: 20),
+            BottomBtn(
+              label: AppString.next.tr,
+              onTap: () {
+                controller.onNextButton(question);
+              },
+            ),
+          ],
         ],
       ),
     );
@@ -294,22 +364,52 @@ class KangiTestTextInputField extends StatelessWidget {
     required this.tec,
     required this.isPressedNext,
     required this.isCorrect,
+    this.onSubmitted,
+    required this.focusNode,
+    this.readOnly = false,
+    required this.correctAnswer,
+    this.feedback,
+    this.isPartial = false,
+    this.showCorrectAnswer = true,
+    this.disabled = false,
   });
 
   final TextEditingController tec;
   final bool isPressedNext;
   final bool isCorrect;
+  final ValueChanged<String>? onSubmitted;
+  final FocusNode focusNode;
+  final bool readOnly;
+  final String correctAnswer;
+  final String? feedback;
+  final bool isPartial;
+  final bool showCorrectAnswer;
+  final bool disabled;
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: tec,
+      focusNode: focusNode,
+      readOnly: readOnly || disabled,
+      textInputAction: TextInputAction.done,
+      onFieldSubmitted: onSubmitted,
       decoration: InputDecoration(
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
+        helperText:
+            feedback != null && feedback!.isNotEmpty
+                ? feedback
+                : (showCorrectAnswer && isPressedNext && !isCorrect
+                    ? '${AppString.correctAnswer.tr}: $correctAnswer'
+                    : null),
         focusedBorder: OutlineInputBorder(
           borderSide: BorderSide(
             color:
-                isPressedNext
-                    ? isCorrect
+                disabled
+                    ? Colors.grey
+                    : isPressedNext
+                    ? isPartial
+                        ? Colors.orange
+                        : isCorrect
                         ? Colors.green
                         : Color(0xFFE92E30)
                     : Colors.black,
@@ -319,8 +419,12 @@ class KangiTestTextInputField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
             color:
-                isPressedNext
-                    ? isCorrect
+                disabled
+                    ? Colors.grey
+                    : isPressedNext
+                    ? isPartial
+                        ? Colors.orange
+                        : isCorrect
                         ? Colors.green
                         : Color(0xFFE92E30)
                     : Colors.black,
@@ -330,8 +434,12 @@ class KangiTestTextInputField extends StatelessWidget {
         border: OutlineInputBorder(
           borderSide: BorderSide(
             color:
-                isPressedNext
-                    ? isCorrect
+                disabled
+                    ? Colors.grey
+                    : isPressedNext
+                    ? isPartial
+                        ? Colors.orange
+                        : isCorrect
                         ? Colors.green
                         : Color(0xFFE92E30)
                     : Colors.black,
@@ -340,7 +448,7 @@ class KangiTestTextInputField extends StatelessWidget {
         ),
         errorStyle: TextStyle(fontSize: 0),
       ),
-      style: const TextStyle(fontSize: 13),
+      style: TextStyle(fontSize: 13, color: disabled ? Colors.grey : null),
       validator: (value) {
         if (value == null || value.isEmpty) {
           return '';

@@ -1,11 +1,6 @@
-import 'dart:developer';
-
 import 'package:get/get.dart';
-import 'package:get/get_utils/src/platform/platform.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:jlpt_jonggack/common/app_constant.dart';
-import 'package:jlpt_jonggack/config/enums.dart';
-import 'package:jlpt_jonggack/features/home/widgets/home_screen_body.dart';
 import 'package:jlpt_jonggack/model/Question.dart';
 import 'package:jlpt_jonggack/model/book.dart';
 import 'package:jlpt_jonggack/model/book_catgory.dart';
@@ -20,8 +15,6 @@ import 'package:jlpt_jonggack/model/word.dart';
 import 'package:jlpt_jonggack/model/kangi_step.dart';
 import 'package:jlpt_jonggack/repository/hive_repository.dart';
 import 'package:jlpt_jonggack/repository/my_word_repository.dart';
-import 'package:jlpt_jonggack/user/controller/user_controller.dart';
-import 'package:jlpt_jonggack/user/repository/user_repository.dart';
 
 import '../model/user.dart';
 
@@ -104,10 +97,6 @@ class LocalReposotiry {
 
     if (!Hive.isBoxOpen(Example.boxKey)) {
       await Hive.openBox(Example.boxKey);
-    }
-
-    if (!Hive.isBoxOpen(Grammar.boxKey)) {
-      await Hive.openBox(Grammar.boxKey);
     }
 
     if (!Hive.isBoxOpen(GrammarStep.boxKey)) {

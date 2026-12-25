@@ -98,6 +98,14 @@ class AppString extends Translations {
       AppString.enableOpenEndQustion: AppString.enableOpenEndQustionKr,
       AppString.emailSubject: AppString.emailSubjectKr,
       AppString.another: AppString.anotherKr,
+      AppString.kangiQuestion: AppString.kangiQuestionKr,
+      AppString.kangiKanji: AppString.kangiKanjiKr,
+      AppString.kangiSolveUndoc: AppString.kangiSolveUndocKr,
+      AppString.kangiSolveHundoc: AppString.kangiSolveHundocKr,
+      AppString.next: AppString.nextKr,
+      AppString.skip: AppString.skipKr,
+      AppString.correctAnswer: AppString.correctAnswerKr,
+      AppString.moreAnswersRemain: AppString.moreAnswersRemainKr,
       AppString.tipOffMessage: AppString.tipOffMessageKr,
       AppString.fnOrErorreport: AppString.fnOrErorreportKr,
       AppString.failLoadMailApp: AppString.failLoadMailAppKr,
@@ -247,6 +255,14 @@ class AppString extends Translations {
       AppString.enableOpenEndQustion: AppString.enableOpenEndQustionEn,
       AppString.emailSubject: AppString.emailSubjectEn,
       AppString.another: AppString.anotherEn,
+      AppString.kangiQuestion: AppString.kangiQuestionEn,
+      AppString.kangiKanji: AppString.kangiKanjiEn,
+      AppString.kangiSolveUndoc: AppString.kangiSolveUndocEn,
+      AppString.kangiSolveHundoc: AppString.kangiSolveHundocEn,
+      AppString.next: AppString.nextEn,
+      AppString.skip: AppString.skipEn,
+      AppString.correctAnswer: AppString.correctAnswerEn,
+      AppString.moreAnswersRemain: AppString.moreAnswersRemainEn,
       AppString.tipOffMessage: AppString.tipOffMessageEn,
       AppString.fnOrErorreport: AppString.fnOrErorreportEn,
       AppString.failLoadMailApp: AppString.failLoadMailAppEn,
@@ -310,11 +326,11 @@ class AppString extends Translations {
 
   static String defaultValue = "initTr";
   static String defaultValueKr = '초기값';
-  static String defaultValueEn = "default";
+  static String defaultValueEn = "Default";
 
   static String themeMode = "themeModeTr";
   static String themeModeKr = '다크 모드';
-  static String themeModeEn = "Dark Mode";
+  static String themeModeEn = "Theme";
 
   static String fontSize = "fontSizeTr";
   static String fontSizeKr = '폰트 사이즈';
@@ -328,6 +344,25 @@ class AppString extends Translations {
   static String englishTextKr = '영어';
   static String englishTextEn = "English";
 
+  // static String vocabulary = "vocabularyTr";
+  // static String vocabularyKr = '단어장';
+  // static String vocabularyEn = "Vocabulary";
+
+  // static String hiraganaVocabulary = "hiraganaVocabularyTr";
+  // static String hiraganaVocabularyKr = '히라가나 단어장';
+  // static String hiraganaVocabularyEn = "Hiragana Vocabulary";
+
+  // static String hiraganaVocaDesc = "hiraganaVocaDescTr";
+  // static String hiraganaVocaDescKr = '왕초보를 위한 히라가나 단어장';
+  // static String hiraganaVocaDescEn = "A beginner-friendly Hiragana vocabulary list";
+
+  // static String katakanaVocabulary = "katakanaVocabularyTr";
+  // static String katakanaVocabularyKr = '카타카나 단어장';
+  // static String katakanaVocabularyEn = "Katakana Vocabulary";
+
+  // static String katakanaVocaDesc = "katakanaVocaDescTr";
+  // static String katakanaVocaDescKr = '왕초보를 위한 카타카나 단어장';
+  // static String katakanaVocaDescEn = "A beginner-friendly Katakana vocabulary list";
   static String vocabulary = "vocabularyTr";
   static String vocabularyKr = '단어장';
   static String vocabularyEn = "Book";
@@ -354,7 +389,7 @@ class AppString extends Translations {
 
   static String word = "wordTr";
   static String wordKr = '단어';
-  static String wordEn = "Japanese";
+  static String wordEn = "Vocabulary";
 
   static String kangi = "kangiTr";
   static String kangiKr = '한자';
@@ -366,11 +401,13 @@ class AppString extends Translations {
 
   static String jlptBookDescription = "jlptBookDescriptionTr";
   static String jlptBookDescriptionKr = '종합 단어장';
+  // static String jlptBookDescriptionEn = "Complete JLPT vocabulary";
   static String jlptBookDescriptionEn = "Integrated Book";
 
   static String searchHintText = "searchHintTextTr";
   static String searchHintTextKr = ' 일본어, 한자, 문법 검색...';
-  static String searchHintTextEn = " Search Japanese, Kanji, Grammar...";
+  static String searchHintTextEn =
+      "Search Japanese words, kanji, or grammar...";
 
   static String randomQuiz = "randomQuizTr";
   static String randomQuizKr = '랜덤 퀴즈';
@@ -382,7 +419,7 @@ class AppString extends Translations {
 
   static String goToQuiz = "goToQuizTr";
   static String goToQuizKr = '퀴즈 풀기';
-  static String goToQuizEn = "Go to Quiz";
+  static String goToQuizEn = "Start Quiz";
 
   static String seeMoreExamples = "seeMoreExamplesTr";
   static String seeMoreExamplesKr = '예제 더보기...';
@@ -398,15 +435,16 @@ class AppString extends Translations {
 
   static String savedWord = "savedWordTr";
   static String savedWordKr = '가 저장되었습니다.';
-  static String savedWordEn = " has been saved.";
+  static String savedWordEn = " has been added to your vocabulary.";
 
   static String checkItAtJGBook = "checkItAtJGBookTr";
   static String checkItAtJGBookKr = '종각 단어장에서 확인해주세요.';
-  static String checkItAtJGBookEn = "Please check it at JG Book.";
+  static String checkItAtJGBookEn =
+      "You can find it in the JG vocabulary list.";
 
   static String hideMean = "hideMeanTr";
   static String hideMeanKr = '의미 가리기';
-  static String hideMeanEn = "Hide Mean";
+  static String hideMeanEn = "Hide Meaning";
 
   static String hideYomikata = "hideYomikataTr";
   static String hideYomikataKr = '읽는 법 가르기';
@@ -414,11 +452,11 @@ class AppString extends Translations {
 
   static String hideUndoc = "hideUndocTr";
   static String hideUndocKr = '음독 가르기';
-  static String hideUndocEn = "Hide on Reading";
+  static String hideUndocEn = "Hide On-yomi";
 
   static String hideHundoc = "hideHundocTr";
   static String hideHundocKr = '훈독 가르기';
-  static String hideHundocEn = "Hide kun Reading";
+  static String hideHundocEn = "Hide Kun-yomi";
 
   static String saveAllWords = "saveAllWordsTr";
   static String saveAllWordsKr = '단어 전체 저장';
@@ -426,11 +464,11 @@ class AppString extends Translations {
 
   static String undoc = "undocTr";
   static String undocKr = '음독';
-  static String undocEn = "on";
+  static String undocEn = "On-yomi";
 
   static String hundoc = "hundocTr";
   static String hundocKr = '훈독';
-  static String hundocEn = "kun";
+  static String hundocEn = "Kun-yomi";
 
   static String relatedWord = "relatedWordTr";
   static String relatedWordKr = '연관 단어';
@@ -438,21 +476,22 @@ class AppString extends Translations {
 
   static String relatedKangis = "relatedKangisTr";
   static String relatedKangisKr = '연관 한자';
-  static String relatedKangisEn = "Related Kanjis";
+  static String relatedKangisEn = "Related Kanji";
 
   static String jgVocaKr = '종각 단어장';
+  // static String jgVocaEn = "JG Vocabulary";
   static String jgVocaEn = "Jg Book";
 
   static String jgVocaDescKr = '종각 앱에서 저장한 단어들을\n학습하는 단어장';
-  static String jgVocaDescEn =
-      "This is a vocabulary book where words in the app are stored";
+  static String jgVocaDescEn = "Review words saved from the app.";
 
   static String myVocaKr = '나만의 단어장';
+  // static String myVocaEn = "My Vocabulary";
   static String myVocaEn = "My Book";
 
   static String myVocaDescKr = '종각 앱에서 저장한 단어들을\n학습하는 단어장';
   static String myVocaDescEn =
-      "This is a vocabulary book where the user stores the words directly";
+      "Create your own vocabulary list and add words manually.";
 
   static String savedWordsCnt = "savedWordsCntTr";
   static String savedWordsCntKr = '저장된 단어';
@@ -460,7 +499,7 @@ class AppString extends Translations {
 
   static String noSavedWord = "noSavedWordTr";
   static String noSavedWordKr = '저장된 단어가 없습니다';
-  static String noSavedWordEn = "No Saved Word";
+  static String noSavedWordEn = "No saved words yet";
 
   static String addWord = "addWordTr";
   static String addWordKr = '단어 추가';
@@ -472,11 +511,11 @@ class AppString extends Translations {
 
   static String importExcel = "importExcelTr";
   static String importExcelKr = '엑셀 파일 불러오기';
-  static String importExcelEn = "Import Excel";
+  static String importExcelEn = "Import from Excel";
 
   static String direclyEnter = "direclyEnterTr";
   static String direclyEnterKr = '직접 입력';
-  static String direclyEnterEn = "Enter directly";
+  static String direclyEnterEn = "Enter Manually";
 
   static String apply = "applyTr";
   static String applyKr = '적용';
@@ -488,6 +527,7 @@ class AppString extends Translations {
 
   static String editVoca = "editVocaTr";
   static String editVocaKr = '단어장 변경';
+  // static String editVocaEn = "Edit Vocabulary List";
   static String editVocaEn = "Edit Book";
 
   static String delete = "deleteTr";
@@ -500,6 +540,7 @@ class AppString extends Translations {
 
   static String changeBook = "changeBookTr";
   static String changeBookKr = '단어장 변경';
+  // static String changeBookEn = "Change Vocabulary List";
   static String changeBookEn = "Change Book";
 
   static String create = "createTr";
@@ -508,29 +549,30 @@ class AppString extends Translations {
 
   static String createBook = "createBookTr";
   static String createBookKr = '단어장 생성';
+  // static String createBookEn = "Create Vocabulary List";
   static String createBookEn = "Create Book";
 
   static String known = "knownTr";
   static String knownKr = '암기';
-  static String knownEn = "known";
+  static String knownEn = "Known";
 
   static String unKnown = "unKnownTr";
   static String unKnownKr = '미암기';
+  // static String unKnownEn = "Not Yet Learned";
   static String unKnownEn = "unKnown";
 
   static String doChangeLanaguge = "doChangeLanagugeTr";
   static String doChangeLanagugeKr = '시스템 언어를 변경하시겠습니까?';
-  static String doChangeLanagugeEn =
-      "Do you want to change the system language?";
+  static String doChangeLanagugeEn = "Change the app language?";
 
   static String doChangeLanaguge2 = "doChangeLanaguge2Tr";
   static String doChangeLanaguge2Kr = '변경하면 학습 기록이 초기화됩니다.\n변경하시겠습니까?';
   static String doChangeLanaguge2En =
-      "If you make changes, your learning history will be initialized.\nDo you want to change it?";
+      "Changing the language will reset your learning history.\nDo you want to continue?";
 
   static String yes = "yesTr";
   static String yesKr = '네';
-  static String yesEn = "yes";
+  static String yesEn = "Yes";
 
   static String no = "noTr";
   static String noKr = '아니요';
@@ -538,7 +580,7 @@ class AppString extends Translations {
 
   static String mean = "meanTr";
   static String meanKr = '의미';
-  static String meanEn = "Mean";
+  static String meanEn = "Meaning";
 
   static String description = "descriptionTr";
   static String descriptionKr = '설명';
@@ -546,7 +588,7 @@ class AppString extends Translations {
 
   static String connectionWays = "connectionWaysTr";
   static String connectionWaysKr = '접속 형태';
-  static String connectionWaysEn = "Connection ways";
+  static String connectionWaysEn = "Conjugation";
 
   static String submit = "submitTr";
   static String submitKr = '제출';
@@ -554,16 +596,16 @@ class AppString extends Translations {
 
   static String doExitText = "doExitTextTr";
   static String doExitTextKr = '테스트를 그만두시겠습니까?';
-  static String doExitTextEn = "Exit Test?";
+  static String doExitTextEn = "Leave the quiz?";
 
   static String doExitText2 = "doExitText2Tr";
   static String doExitText2Kr = '테스트 중간에 나가면 점수가 기록되지 않습니다. 그래도 나가시겠습니까?';
   static String doExitText2En =
-      "Your progress will not be saved if you leave now. Are you sure you want to exit?";
+      "Your progress will not be saved if you leave now. Are you sure you want to leave?";
 
   static String again = "againTr";
   static String againKr = '다시';
-  static String againEn = "Again";
+  static String againEn = "Try Again";
 
   static String score100 = "score100Tr";
   static String score100Kr = '대단해요! 만점이에요!';
@@ -594,15 +636,15 @@ class AppString extends Translations {
 
   static String raw = "rawTr";
   static String rawKr = '행';
-  static String rawEn = " Raw";
+  static String rawEn = "Radical";
 
   static String seacrhResult = "seacrhResultTr";
   static String seacrhResultKr = '의 검색 결과';
-  static String seacrhResultEn = "Search Results for";
+  static String seacrhResultEn = "Search results for";
 
   static String strokeOrder = "strokeOrderTr";
   static String strokeOrderKr = '획순 보기';
-  static String strokeOrderEn = "Stroke order";
+  static String strokeOrderEn = "Stroke Order";
   //)
 
   static String openEnded = "openEndedTr";
@@ -611,7 +653,7 @@ class AppString extends Translations {
 
   static String wrongAnswer = "wrongAnswerTr";
   static String wrongAnswerKr = '오답';
-  static String wrongAnswerEn = "Wrong answer";
+  static String wrongAnswerEn = "Incorrect Answer";
 
   static String score = "scoreTr";
   static String scoreKr = '점수';
@@ -619,25 +661,27 @@ class AppString extends Translations {
 
   static String bookName = "bookNameTr";
   static String bookNameKr = '단어장 이름';
+  // static String bookNameEn = "List Name";
   static String bookNameEn = "Book Name";
 
   static String bookDesc = "bookDescTr";
   static String bookDescKr = '단어장 설명';
+  // static String bookDescEn = "List Description";
   static String bookDescEn = "Book Description";
 
   static String plzEnterBookName = "plzEnterBookNameTr";
   static String plzEnterBookNameKr = '단어장 이름을 입력해주세요';
-  static String plzEnterBookNameEn = "Please Enter a book name";
+  static String plzEnterBookNameEn = "Please enter a name for the book.";
 
   static String plzEnterMore20Char = "plzEnterMore20CharTr";
   static String plzEnterMore20CharKr = '단어장 이름은 20자 이상으로 입력해주세요';
   static String plzEnterMore20CharEn =
-      "Please enter a book name with at least 20 characters.";
+      "The book name must be at least 20 characters.";
 
   static String plzEnterMess20Char = "plzEnterMess20CharTr";
   static String plzEnterMess20CharKr = '단어장 설명은 100자 이하로 입력해주세요';
   static String plzEnterMess20CharEn =
-      "Please enter a book name within 100 characters.";
+      "The book description must be 100 characters or fewer.";
 
   static String plzSelectTheAnswer = "plzSelectTheAnswerTr";
   static String plzSelectTheAnswerKr = '빈칸에 맞는 답을 선택해 주세요.';
@@ -654,7 +698,7 @@ class AppString extends Translations {
 
   static String volumn = "volumnTr";
   static String volumnKr = '음량';
-  static String volumnEn = "Volumn";
+  static String volumnEn = "Volume";
 
   static String pitch = "pitchTr";
   static String pitchKr = '음조';
@@ -663,27 +707,27 @@ class AppString extends Translations {
   static String appSetting = "appSettingTr";
   static String appSettingKr = '앱 설정';
   static String appSettingJp = 'アプリ設定';
-  static String appSettingEn = "App Setting";
+  static String appSettingEn = "App Settings";
 
   static String quizDuration = "quizDurationTr";
   static String quizDurationKr = '퀴즈 진행 속도';
-  static String quizDurationEn = "Quiz Duration";
+  static String quizDurationEn = "Answer Delay";
 
   static String whenIncorrect = "whenIncorrectTr";
   static String whenIncorrectKr = '틀릴 시';
-  static String whenIncorrectEn = "When InCorrect";
+  static String whenIncorrectEn = "After an Incorrect Answer";
 
   static String whenCorrect = "whenCorrectTr";
   static String whenCorrectKr = '맞출 시';
-  static String whenCorrectEn = "When Correct";
+  static String whenCorrectEn = "After a Correct Answer";
 
   static String second = "secondTr";
   static String secondKr = '초';
-  static String secondEn = "Second";
+  static String secondEn = "Seconds";
 
   static String systemSetting = "systemSettingtr";
   static String systemSettingKr = '시스템 설정';
-  static String systemSettingEn = "System Setting";
+  static String systemSettingEn = "System Settings";
 
   static String setLanguage = "setLanguageTr";
   static String setLanguageKr = '언어 선택';
@@ -735,14 +779,14 @@ class AppString extends Translations {
 
 🐞 [Bug / Error Report]
 1️⃣ Where it happened  
-   e.g. Calendar screen, Expense input screen, etc.  
+   e.g. the home screen, quiz screen, or vocabulary list.
 
 2️⃣ What happened  
-   e.g. The app crashes when adding a new event.  
+   e.g. The app crashes when saving a new word.
 
 3️⃣ How to reproduce  
-   1. Open the Calendar screen  
-   2. Tap “Add Event”  
+   1. Open the screen where the issue occurs
+   2. Follow the steps that trigger the issue
    3. Observe the error  
 
 📎 You can attach:
@@ -789,17 +833,17 @@ We’ll review it as soon as possible and work on improvements.
 
   static String settingScreen = "settingScreenTr";
   static String settingScreenKr = '설정 페이지';
-  static String settingScreenEn = "Setting Page";
+  static String settingScreenEn = "Settings";
 
   static String initalStart = "initalStart";
   // static String plzReStartAppKr = '데이터를 불러오는 중입니다.\n완료 후 자동적으로 앱이 종료됩니다. ';
   static String initalStartKr = '앱을 초기화 하는 중입니다.\n완료 후 자동적으로 앱이 종료됩니다.';
   static String initalStartEn =
-      "Initializing the app...\nThe app will close automatically when finished.";
+      "Preparing the app...\nThe app will close automatically when finished.";
 
   static String doneInital = "doneInitalTr";
   static String doneInitalKr = '앱 초기화 완료';
-  static String doneInitalEn = "Initialization complete";
+  static String doneInitalEn = "Setup complete";
 
   static String plzReStart = "plzReStartTr";
   static String plzReStartKr = '앱을 재실행해주세요.';
@@ -811,8 +855,7 @@ We’ll review it as soon as possible and work on improvements.
 
   static String complateChangeLangage = "complateChangeLangageTr";
   static String complateChangeLangageKr = '시스템 언어 변경 완료';
-  static String complateChangeLangageEn =
-      "System language changed successfully";
+  static String complateChangeLangageEn = "App language changed successfully.";
 
   static String reading = "readingTr";
   static String readingKr = ' 읽는 법';
@@ -826,20 +869,20 @@ We’ll review it as soon as possible and work on improvements.
   static String openEndedDescKr =
       '1. 읽는 법을 입력하면 사지선다가 표시됩니다.\n2. 장음 (-, ー) 은 생략해도 됩니다.';
   static String openEndedDescEn =
-      "1. Once you enter the reading, multiple-choice options will appear.\n2. You can omit long vowels (-, ー).";
+      "1. Enter the reading to see multiple-choice options.\n2. Long vowels (-, ー) may be omitted.";
 
   static String cannotOpenBraoser = "cannotOpenBraoserTr";
   static String cannotOpenBraoserKr = '브라우저를 열 수 없습니다.';
-  static String cannotOpenBraoserEn = "Unable to open browser";
+  static String cannotOpenBraoserEn = "Couldn't open the browser.";
 
   static String plzEnterNumberOfQuiz = "plzEnterNumberOfQuizTr";
   static String plzEnterNumberOfQuizKr = '퀴즈를 진행 할 단어수를 입력해주세요.';
   static String plzEnterNumberOfQuizEn =
-      "Enter the number of words for the quiz.";
+      "Enter the number of words in the quiz.";
 
   static String shuffleOrder = "shuffleOrderTr";
   static String shuffleOrderKr = '순서 섞기';
-  static String shuffleOrderEn = "Shuffle order";
+  static String shuffleOrderEn = "Shuffle Questions";
 
   static String confirm = "confirmTr";
   static String confirmKr = '확인';
@@ -847,20 +890,20 @@ We’ll review it as soon as possible and work on improvements.
 
   static String doneUpdate = "doneUpdateTr";
   static String doneUpdateKr = '가 변경되었습니다';
-  static String doneUpdateEn = " is updated";
+  static String doneUpdateEn = " was updated.";
 
   static String doneCreate = "doneCreateTr";
   static String doneCreateKr = '가 생성되었습니다';
-  static String doneCreateEn = " is created";
+  static String doneCreateEn = " was created.";
 
   static String doneDelete = "doneDeleteTr";
   static String doneDeleteKr = '가 삭제되었습니다';
-  static String doneDeleteEn = " is deleted";
+  static String doneDeleteEn = " was deleted.";
 
   static String skipUploadWord = "skipUploadWordTr";
   static String skipUploadWordKr = '이미 저장된 단어 이기에 단어 등록을 스킵했습니다';
   static String skipUploadWordEn =
-      "This word is already saved, so it was skipped.";
+      "Skipped because this word is already saved.";
 
   static String errorUploadingWord = "errorUploadingWordTr";
   static String errorUploadingWordKr = '엑셀 처리 중 오류: ';
@@ -872,20 +915,21 @@ We’ll review it as soon as possible and work on improvements.
 
   static String plzEnterMoreOne = "plzEnterMoreOneTr";
   static String plzEnterMoreOneKr = '1보다 큰 수를 입력해주세요';
-  static String plzEnterMoreOneEn = "Please enter a number greater than 1";
+  static String plzEnterMoreOneEn = "Please enter a number greater than 1.";
 
   static String plzEnterMoreFour = "plzEnterMoreFourTr";
   static String plzEnterMoreFourKr = '4보다 큰 수를 입력해주세요';
-  static String plzEnterMoreFourEn = "Please enter a number greater than 4";
+  static String plzEnterMoreFourEn = "Please enter a number greater than 4.";
 
   static String randomQuizArntScored = "randomQuizArntScoredTr";
   static String randomQuizArntScoredKr = '! 랜덤 퀴즈는 점수 기록이 되지 않습니다.';
-  static String randomQuizArntScoredEn = "! Random quizzes aren't recorded.";
+  static String randomQuizArntScoredEn =
+      "Random quizzes are not included in your progress.";
 
   static String plzFourMoreGrammar1 = "plzFourMoreGrammar1Tr";
   static String plzFourMoreGrammar1Kr = '문법 퀴즈는 최소 4개부터 시작할 수 있어요.';
   static String plzFourMoreGrammar1En =
-      "You need at least 4 grammar items to start the grammar quiz.";
+      "You need at least four grammar items to start a grammar quiz.";
 
   static String allDay = "allDayTr";
   static String allDayKr = '모든 날짜';
@@ -897,8 +941,7 @@ We’ll review it as soon as possible and work on improvements.
 
   static String disableNotiAt = "disableNotiAtTr";
   static String disableNotiAtKr = '설정 페이지에서 알림을 OFF로 변경할 수 있습니다.';
-  static String disableNotiAtEn =
-      "You can disable alerts from the Settings page.";
+  static String disableNotiAtEn = "You can turn off notifications in Settings.";
 
   static String category = "categoryTr";
   static String categoryKr = '카테고리';
@@ -914,19 +957,19 @@ We’ll review it as soon as possible and work on improvements.
 
   static String isAlreadyExists = "isAlreadyExistsTr";
   static String isAlreadyExistsKr = '은(는) 이미 등록되어 있습니다.';
-  static String isAlreadyExistsEn = " already exists. ";
+  static String isAlreadyExistsEn = " already exists.";
 
   static String errorOccurred = "errorOccurredTr";
   static String errorOccurredKr =
       '처리 중 문제가 발생했습니다. 잠시 후 다시 시도하거나 관리자에게 문의해 주세요.';
   static String errorOccurredEn =
-      " Something went wrong. Please try again later or contact the administrator.";
+      "Something went wrong. Please try again later or contact support.";
 
   static String plzEnterCategoryNameLess15Char =
       "plzEnterCategoryNameLess15CharTr";
   static String plzEnterCategoryNameLess15CharKr = '카테고리 이름은 15자 미만으로 입력해주세요';
   static String plzEnterCategoryNameLess15CharEn =
-      "Please enter a category name within 15 characters.";
+      "The category name must be 15 characters or fewer.";
 
   static String add = "addTr";
   static String addKr = '추가';
@@ -934,11 +977,12 @@ We’ll review it as soon as possible and work on improvements.
 
   static String plzEnterCategoryName = "plzEnterCategoryNameTr";
   static String plzEnterCategoryNameKr = '카테고리 이름을 입력해주세요.';
-  static String plzEnterCategoryNameEn = "Please Enter a Category Name";
+  static String plzEnterCategoryNameEn = "Please enter a category name.";
 
   static String pleaseUseJgPluse = "pleaseUseJgPluseTr";
   static String pleaseUseJgPluseKr = 'JLPT 종각 Plus를 이용해 주세요.';
-  static String pleaseUseJgPluseEn = "Please use JLPT Jg Plus.";
+  static String pleaseUseJgPluseEn =
+      "This feature is available in JLPT Jg Plus.";
 
   static String upgradePlusForN1 = "upgradePlusForN1Tr";
   static String upgradePlusForN1Kr = '더 깊은 N1 학습을 원하면';
@@ -962,7 +1006,7 @@ We’ll review it as soon as possible and work on improvements.
 
   static String unlimitedBooks = "unlimitedBooksTr";
   static String unlimitedBooksKr = '단어장 생성 무제한';
-  static String unlimitedBooksEn = "Unlimited Wordbooks";
+  static String unlimitedBooksEn = "Unlimited vocabulary lists";
 
   static String unlimitedCategoris = "unlimitedCategorisTr";
   static String unlimitedCategorisKr = '카테고리 생성 무제한';
@@ -976,5 +1020,36 @@ We’ll review it as soon as possible and work on improvements.
       "showAnAlertWhenAddingToMyBookTr";
   static String showAnAlertWhenAddingToMyBookKr = 'JG 단어장에 추가 시 알람 표시';
   static String showAnAlertWhenAddingToMyBookEn =
-      "Show an alert when adding to Jg Book";
+      "Show a notification when adding words to JG Vocabulary";
+
+  static String kangiQuestion = "kangiQuestionTr";
+  static String kangiQuestionKr = '문제';
+  static String kangiQuestionEn = 'Question';
+
+  static String kangiKanji = "kangiKanjiTr";
+  static String kangiKanjiKr = '한자';
+  static String kangiKanjiEn = 'Kanji';
+
+  static String kangiSolveUndoc = "kangiSolveUndocTr";
+  static String kangiSolveUndocKr = '음독 풀기';
+  static String kangiSolveUndocEn = 'Solve On-yomi';
+
+  static String kangiSolveHundoc = "kangiSolveHundocTr";
+  static String kangiSolveHundocKr = '훈독 풀기';
+  static String kangiSolveHundocEn = 'Solve Kun-yomi';
+
+  static String next = "nextTr";
+  static String nextKr = '다음';
+  static String nextEn = 'Next';
+
+  static String skip = "skipTr";
+  static String skipKr = '건너뛰기';
+  static String skipEn = 'Skip';
+
+  static String correctAnswer = "correctAnswerTr";
+  static String correctAnswerKr = '정답';
+  static String correctAnswerEn = 'Answer';
+  static String moreAnswersRemain = "moreAnswersRemainTr";
+  static String moreAnswersRemainKr = '정답이 더 남았어요.';
+  static String moreAnswersRemainEn = 'More correct answers remain.';
 }

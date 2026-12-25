@@ -8,7 +8,7 @@ import 'package:jlpt_jonggack/config/theme.dart';
 import 'package:jlpt_jonggack/core/app_string.dart';
 import 'package:jlpt_jonggack/features/kangi_test/controller/kangi_test_controller.dart';
 import 'package:jlpt_jonggack/features/kangi_test/components/kangi_test_card.dart';
-import 'package:jlpt_jonggack/features/jlpt_and_kangi/widgets/progress_bar.dart';
+import 'package:jlpt_jonggack/features/jlpt_test/widgets/toggle_subjective_qustion_button.dart';
 import 'package:jlpt_jonggack/features/setting/controller/setting_controller.dart';
 
 const KANGI_TEST = 'kangi';
@@ -20,12 +20,12 @@ class KangiTestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    KangiTestController kangiTestController = Get.put(KangiTestController());
+    final kangiTestController = Get.put(KangiTestController());
 
     kangiTestController.init(Get.arguments);
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       appBar: _appBar(kangiTestController),
       body: _body(context),
       floatingActionButton: nextToUndocAndHundocBtn(),
@@ -80,6 +80,10 @@ class KangiTestScreen extends StatelessWidget {
                           ],
                         ),
                       ),
+                      ToggleSubjectiveQustionButton(
+                        value: controller.isSubjective,
+                        onChanged: (_) => controller.toggleSubjective(),
+                      ),
                     ],
                   ),
                 ),
@@ -108,7 +112,6 @@ class KangiTestScreen extends StatelessWidget {
 
   AppBar _appBar(KangiTestController controller) {
     return AppBar(
-      title: const ProgressBar(isKangi: true),
       actions: [
         GetBuilder<KangiTestController>(
           builder: (controller) {

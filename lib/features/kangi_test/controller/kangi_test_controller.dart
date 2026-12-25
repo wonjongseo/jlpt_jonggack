@@ -21,10 +21,8 @@ import 'package:jlpt_jonggack/model/word.dart';
 import '../../../user/controller/user_controller.dart';
 import '../kangi_test_screen.dart';
 
-class KangiTestController extends GetxController
-    with SingleGetTickerProviderMixin {
-  late AnimationController animationController;
-  late Animation animation;
+class KangiTestController extends GetxController {
+  late final Animation<double> animation;
   late PageController pageController;
   List<Map<int, List<Word>>> map = List.empty(growable: true);
 
@@ -36,6 +34,7 @@ class KangiTestController extends GetxController
   bool isWrong = false;
   bool isRandom = false;
   void init(dynamic arguments) {
+    _resetQuizState();
     // 모든 문제로 테스트 준비해기
     if (arguments != null && arguments[KANGI_TEST] != null) {
       isRandom = arguments[IS_RANDOM] ?? false;
@@ -48,6 +47,39 @@ class KangiTestController extends GetxController
       startKangiQuizHistory(arguments[CONTINUTE_KANGI_TEST]);
     }
     initTestAnswer();
+  }
+
+  void _resetQuizState() {
+    questions = [];
+    wrongQuestions = [];
+    map = List.empty(growable: true);
+    questionNumber.value = 1;
+    numOfCorrectAns = 0;
+    isTestAgain = false;
+    isRandom = false;
+    isWrong = false;
+    isDisTouchable = false;
+    isAnswered1 = false;
+    isAnswered2 = false;
+    isAnswered3 = false;
+    currentStage = 1;
+    isTransitioning = false;
+    currentQuestionIsCorrect = true;
+    lastAnswerCorrect = false;
+    subjectiveCorrect1 = false;
+    subjectiveCorrect2 = false;
+    subjectiveCorrect3 = false;
+    subjectivePartial1 = false;
+    subjectivePartial2 = false;
+    subjectivePartial3 = false;
+    subjectiveFeedback = '';
+    correctAns = '';
+    correctAns2 = '';
+    correctAns3 = '';
+    isPressedNext = false;
+    kangiTec.clear();
+    undocTec.clear();
+    hundocTec.clear();
   }
 
   bool isTestAgain = false;
@@ -86,6 +118,14 @@ class KangiTestController extends GetxController
   int currentStage = 1;
   bool isTransitioning = false;
   bool currentQuestionIsCorrect = true;
+  bool lastAnswerCorrect = false;
+  bool subjectiveCorrect1 = false;
+  bool subjectiveCorrect2 = false;
+  bool subjectiveCorrect3 = false;
+  bool subjectivePartial2 = false;
+  bool subjectivePartial3 = false;
+  bool subjectivePartial1 = false;
+  String subjectiveFeedback = '';
 
   // 정답 인덱스 -> 인덱스 말고 문자열이 같은지 비교할 거임
   String correctAns = '';
@@ -148,29 +188,29 @@ class KangiTestController extends GetxController
         }
       }
     }
+    for (int i = 0; i < questions.length; i++) {
+      print('Question ${i + 1}: ${questions[i].question.word}');
+      print('Question ${i + 1}: ${questions[i].question.mean}');
+      print('Question ${i + 1}: ${questions[i].question.yomikata}');
+      print("===========================");
+    }
   }
 
   @override
   void onInit() {
-    animationController = AnimationController(
-      duration: const Duration(seconds: 60),
-      vsync: this,
-    );
-    animation = Tween<double>(begin: 0, end: 1).animate(animationController)
-      ..addListener(() {
-        update();
-      });
-
-    animationController.forward().whenComplete(nextQuestion);
+    animation = const AlwaysStoppedAnimation<double>(0);
     pageController = PageController();
     super.onInit();
+    _focusCurrentSubjectiveField();
   }
 
   @override
   void onClose() {
     if (wrongQuestions.isEmpty) {}
-    animationController.dispose();
     pageController.dispose();
+    kangiFocusNode.dispose();
+    undocFocusNode.dispose();
+    hundocFocusNode.dispose();
     super.onClose();
   }
 
@@ -189,45 +229,242 @@ class KangiTestController extends GetxController
         questions.add(question);
       }
     }
+
+    for (int i = 0; i < questions.length; i++) {
+      print('Question ${i + 1}: ${questions[i].question.word}');
+      print('Question ${i + 1}: ${questions[i].question.mean}');
+      print('Question ${i + 1}: ${questions[i].question.yomikata}');
+      print("===========================");
+    }
   }
 
-  bool isSubjective = false;
+  bool isSubjective = SettingController.to.isSubjective;
   TextEditingController kangiTec = TextEditingController();
   TextEditingController undocTec = TextEditingController();
   TextEditingController hundocTec = TextEditingController();
+  final kangiFocusNode = FocusNode();
+  final undocFocusNode = FocusNode();
+  final hundocFocusNode = FocusNode();
 
   bool isPressedNext = false;
 
+  void toggleSubjective() {
+    if (isTransitioning) return;
+    SettingController.to.toggleSubjective();
+    isSubjective = SettingController.to.isSubjective;
+    currentStage = 1;
+    isPressedNext = false;
+    isAnswered1 = false;
+    isAnswered2 = false;
+    isAnswered3 = false;
+    currentQuestionIsCorrect = true;
+    subjectiveCorrect1 = false;
+    subjectiveCorrect2 = false;
+    subjectiveCorrect3 = false;
+    subjectivePartial1 = false;
+    subjectivePartial2 = false;
+    subjectivePartial3 = false;
+    subjectiveFeedback = '';
+    subjectivePartial2 = false;
+    subjectivePartial3 = false;
+    subjectivePartial1 = false;
+    subjectiveFeedback = '';
+    kangiTec.clear();
+    undocTec.clear();
+    hundocTec.clear();
+    formKey = GlobalKey<FormState>();
+    update();
+    _focusCurrentSubjectiveField();
+  }
+
   var formKey = GlobalKey<FormState>();
   void onNextButton(Question question) {
-    if (formKey.currentState?.validate() ?? false) {
-      isPressedNext = true;
-      String kangi = kangiTec.text.trim();
-      String undoc = undocTec.text.trim();
-      String hundoc = hundocTec.text.trim();
-
-      final corractUndocAndHundoc = question.question.yomikata.split('@');
-
-      String corractKangi = question.question.mean;
-      String corractUndoc = corractUndocAndHundoc[0];
-      String corractHundoc = corractUndocAndHundoc[1];
-
-      if (kangi == corractKangi) {
-        isAnswered1 = true;
-      }
-      if (undoc == corractUndoc) {
-        isAnswered2 = true;
-      }
-      if (hundoc == corractHundoc) {
-        isAnswered3 = true;
-      }
-      update();
+    if (isTransitioning) {
+      return;
     }
+
+    final readings = question.question.yomikata.split('@');
+    final answers = [question.question.mean, readings[0], readings[1]];
+    final fields = [kangiTec, undocTec, hundocTec];
+    final input = fields[currentStage - 1].text;
+
+    if (input.trim().isEmpty) {
+      var feedbackText = '';
+
+      switch (currentStage) {
+        case 1:
+          feedbackText = '한자를 입력해주세요';
+        case 2:
+          feedbackText = '음독를 입력해주세요';
+        case 3:
+          feedbackText = '훈독를 입력해주세요';
+      }
+      subjectiveFeedback = feedbackText;
+      update();
+      _focusCurrentSubjectiveField();
+      return;
+    }
+    final expected = _splitAnswers(answers[currentStage - 1]);
+    final entered =
+        currentStage == 1 ? [_removeWhitespace(input)] : _splitAnswers(input);
+    final hasInvalidAnswer = entered.any((value) => !expected.contains(value));
+    final missingAnswers =
+        expected.where((value) => !entered.contains(value)).length;
+    final isJoinedAnswer = _matchesJoinedAnswers(
+      _removeWhitespace(input),
+      expected,
+    );
+    final isJoinedPartial =
+        !isJoinedAnswer &&
+        _matchesJoinedSubset(_removeWhitespace(input), expected);
+    final correct =
+        (!hasInvalidAnswer && missingAnswers == 0) || isJoinedAnswer;
+
+    if (!correct &&
+        ((!hasInvalidAnswer && missingAnswers > 0) || isJoinedPartial) &&
+        expected.length > 1) {
+      if ((currentStage == 1 && subjectivePartial1) ||
+          (currentStage == 2 && subjectivePartial2) ||
+          (currentStage == 3 && subjectivePartial3)) {
+        // 부분 정답 상태에서 다시 다음을 누르면 오답으로 확정한다.
+      } else {
+        if (currentStage == 1) subjectivePartial1 = true;
+        if (currentStage == 2) subjectivePartial2 = true;
+        if (currentStage == 3) subjectivePartial3 = true;
+        subjectiveFeedback = AppString.moreAnswersRemain.tr;
+        update();
+        _focusCurrentSubjectiveField();
+        return;
+      }
+    }
+    subjectiveFeedback = '';
+    if (correct) {
+      if (currentStage == 1) subjectivePartial1 = false;
+      if (currentStage == 2) subjectivePartial2 = false;
+      if (currentStage == 3) subjectivePartial3 = false;
+    }
+
+    isPressedNext = true;
+    if (currentStage == 1) isAnswered1 = true;
+    if (currentStage == 2) isAnswered2 = true;
+    if (currentStage == 3) isAnswered3 = true;
+    currentQuestionIsCorrect &= correct;
+    lastAnswerCorrect = correct;
+    if (currentStage == 1) subjectiveCorrect1 = correct;
+    if (currentStage == 2) subjectiveCorrect2 = correct;
+    if (currentStage == 3) subjectiveCorrect3 = correct;
+    isTransitioning = true;
+    update();
+
+    final delay =
+        isSubjective && currentStage < 3
+            ? 0
+            : correct
+            ? SettingController.to.correctDuration.value
+            : SettingController.to.incorrectDuration.value;
+    Future.delayed(Duration(milliseconds: delay), () {
+      if (currentStage == 3) {
+        if (currentQuestionIsCorrect) {
+          numOfCorrectAns++;
+        } else {
+          saveWrongQuestion();
+        }
+        nextQuestion();
+      } else {
+        currentStage++;
+        isTransitioning = false;
+        update();
+        _focusCurrentSubjectiveField();
+      }
+    });
+  }
+
+  void autoSubmitIfNotApplicable(Question question) {
+    if (!isSubjective || isTransitioning) return;
+    final readings = question.question.yomikata.split('@');
+    final answer =
+        currentStage == 1
+            ? question.question.mean
+            : currentStage == 2
+            ? readings[0]
+            : readings[1];
+    if (answer != '-' ||
+        (currentStage == 1 && isAnswered1) ||
+        (currentStage == 2 && isAnswered2) ||
+        (currentStage == 3 && isAnswered3)) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      onNextButton(question);
+    });
+  }
+
+  String _removeWhitespace(String value) =>
+      value.replaceAll(RegExp(r'\s+'), '').replaceAll('／', '/');
+
+  List<String> _splitAnswers(String value) =>
+      value
+          .split(RegExp(r'[,、/／]'))
+          .map(_removeWhitespace)
+          .where((value) => value.isNotEmpty)
+          .toSet()
+          .toList();
+
+  bool _matchesJoinedAnswers(String input, List<String> answers) {
+    if (answers.length < 2) return false;
+    final remaining = [...answers];
+
+    bool match(String value, List<String> values) {
+      if (values.isEmpty) return value.isEmpty;
+      for (var i = 0; i < values.length; i++) {
+        final answer = values[i];
+        if (value.startsWith(answer)) {
+          final next = [...values]..removeAt(i);
+          if (match(value.substring(answer.length), next)) return true;
+        }
+      }
+      return false;
+    }
+
+    return match(input, remaining);
+  }
+
+  bool _matchesJoinedSubset(String input, List<String> answers) {
+    bool match(String value, List<String> remaining, bool used) {
+      if (value.isEmpty) return used && remaining.length < answers.length;
+      for (var i = 0; i < remaining.length; i++) {
+        final answer = remaining[i];
+        if (value.startsWith(answer)) {
+          final next = [...remaining]..removeAt(i);
+          if (match(value.substring(answer.length), next, true)) return true;
+        }
+      }
+      return false;
+    }
+
+    return match(input, [...answers], false);
+  }
+
+  void _focusCurrentSubjectiveField() {
+    if (!isSubjective) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      (currentStage == 1
+              ? kangiFocusNode
+              : currentStage == 2
+              ? undocFocusNode
+              : hundocFocusNode)
+          .requestFocus();
+    });
   }
 
   void checkAns(Question question, String selectedIndex, String type) {
     if (isTransitioning) return;
-    final expectedStage = type == 'hangul' ? 1 : type == 'undoc' ? 2 : 3;
+    final expectedStage =
+        type == 'hangul'
+            ? 1
+            : type == 'undoc'
+            ? 2
+            : 3;
     if (expectedStage != currentStage) return;
 
     if (type == 'hangul') {
@@ -245,16 +482,20 @@ class KangiTestController extends GetxController
       isAnswered3 = true;
     }
 
-    final isCorrect = type == 'hangul'
-        ? selectedAns == correctAns
-        : type == 'undoc' ? selectedAns2 == correctAns2 : selectedAns3 == correctAns3;
+    final isCorrect =
+        type == 'hangul'
+            ? selectedAns == correctAns
+            : type == 'undoc'
+            ? selectedAns2 == correctAns2
+            : selectedAns3 == correctAns3;
     currentQuestionIsCorrect &= isCorrect;
     final answeredStage = currentStage;
     isTransitioning = true;
     update();
-    final duration = isCorrect
-        ? SettingController.to.correctDuration.value
-        : SettingController.to.incorrectDuration.value;
+    final duration =
+        isCorrect
+            ? SettingController.to.correctDuration.value
+            : SettingController.to.incorrectDuration.value;
     Future.delayed(Duration(milliseconds: duration), () {
       if (currentStage != answeredStage) return;
       isTransitioning = false;
@@ -294,11 +535,11 @@ class KangiTestController extends GetxController
     isAnswered3 = true;
     currentStage = 3;
     currentQuestionIsCorrect = false;
-    animationController.stop();
     saveWrongQuestion();
     isWrong = true;
     color = Colors.pink;
     text = AppString.next.tr;
+    update();
     nextQuestion();
   }
 
@@ -317,17 +558,22 @@ class KangiTestController extends GetxController
       isAnswered1 = false;
       isAnswered2 = false;
       isAnswered3 = false;
+      isPressedNext = false;
+      kangiTec.clear();
+      undocTec.clear();
+      hundocTec.clear();
       currentStage = 1;
       isTransitioning = false;
       currentQuestionIsCorrect = true;
+      lastAnswerCorrect = false;
+      subjectiveCorrect1 = false;
+      subjectiveCorrect2 = false;
+      subjectiveCorrect3 = false;
 
       pageController.nextPage(
         duration: const Duration(milliseconds: 250),
         curve: Curves.ease,
       );
-
-      animationController.reset();
-      animationController.forward().whenComplete(nextQuestion);
     }
     // 테스트를 다 풀 었으면
     else {

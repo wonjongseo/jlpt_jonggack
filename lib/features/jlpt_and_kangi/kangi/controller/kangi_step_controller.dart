@@ -108,23 +108,23 @@ class KangiStepController extends GetxController {
   }
 
   Future<void> goToTest({bool isOffAndToName = false}) async {
-    if (getKangiStep().wrongQuestion != null &&
-        getKangiStep().scores != 0 &&
-        getKangiStep().scores != getKangiStep().kangis.length) {
+    final kangiStep = getKangiStep();
+
+    if (kangiStep.wrongQuestion != null &&
+        kangiStep.scores != 0 &&
+        kangiStep.scores != kangiStep.kangis.length) {
       bool result = await CommonDialog.askStartToRemainQuestionsDialog();
 
       if (result) {
-        // 과거에 틀린 문제로만 테스트 보기.
-
         if (isOffAndToName) {
           Get.offAndToNamed(
             KangiTestScreen.name,
-            arguments: {CONTINUTE_KANGI_TEST: getKangiStep().wrongQuestion},
+            arguments: {CONTINUTE_KANGI_TEST: kangiStep.wrongQuestion},
           );
         } else {
           Get.toNamed(
             KangiTestScreen.name,
-            arguments: {CONTINUTE_KANGI_TEST: getKangiStep().wrongQuestion},
+            arguments: {CONTINUTE_KANGI_TEST: kangiStep.wrongQuestion},
           );
         }
         return;

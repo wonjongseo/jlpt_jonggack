@@ -12,6 +12,7 @@ class InterstitialManager {
 
   InterstitialAd? _ad;
   bool _isLoading = false;
+  bool _isShowing = false;
 
   // 설정값
   int _maxPerDay = 3;
@@ -62,11 +63,17 @@ class InterstitialManager {
   }
 
   Future<void> forceShow() async {
-    if (_ad == null) return;
+    if (_isShowing || _ad == null) return;
     UserController userController = Get.find<UserController>();
     if (userController.user!.isPremieum) return;
-    await _ad!.show();
+    final ad = _ad!;
     _ad = null;
+    _isShowing = true;
+    try {
+      await ad.show();
+    } finally {
+      _isShowing = false;
+    }
   }
 
   /// “랜덤 + 하루 캡 + 쿨다운” 조건을 통과하면 광고 표시.
@@ -76,15 +83,27 @@ class InterstitialManager {
     // 준비 여부
     UserController userController = Get.find<UserController>();
     if (userController.user!.isPremieum) return false;
-    if (_ad == null) return false;
+    if (_isShowing || _ad == null) return false;
+
+    // Reserve the loaded ad before awaiting persisted settings. This prevents
+    // two test-completion callbacks from trying to show the same ad.
+    _isShowing = true;
 
     // 조건 확인
     final ok = await _shouldShowNow();
-    if (!ok) return false;
+    if (!ok) {
+      _isShowing = false;
+      return false;
+    }
 
     // 표시
-    await _ad!.show();
+    final ad = _ad!;
     _ad = null;
+    try {
+      await ad.show();
+    } finally {
+      _isShowing = false;
+    }
 
     // 카운트 + 타임스탬프 업데이트
     await _markShown();
@@ -128,11 +147,13 @@ class InterstitialManager {
     }
     final r = Random().nextDouble();
 
-    // ★ 추가: 오늘의 첫 "광고 노출 기회"는 무조건 스킵
+    // 오늘의 첫 광고 노출 기회는 무조건 스킵한다.
+    // 이 호출에서 하루 첫 테스트가 소비되며, 두 번째 테스트부터
+    // 일일 제한·쿨다운·표시 확률 조건을 검사한다.
     final firstSkipDay = SettingRepository.getString(_kFirstSkipDayKey);
     if (firstSkipDay != today) {
       await SettingRepository.setString(_kFirstSkipDayKey, today);
-      return r <= 0.35;
+      return false;
     }
 
     // 일일 캡

@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:jlpt_jonggack/repository/local_repository.dart';
 import 'package:jlpt_jonggack/model/user.dart';
 import 'package:jlpt_jonggack/user/repository/user_repository.dart';
 import 'package:jlpt_jonggack/user/screen/hiden_screen.dart';
@@ -11,14 +10,24 @@ class UserController extends GetxController {
   static UserController get to => Get.find<UserController>();
 
   UserRepository userRepository = UserRepository();
+  Future<void> _saveQueue = Future<void>.value();
 
   bool isPad = false;
   User? user;
 
   void changeuserTric(bool premieum) {
     user!.isTrik = premieum;
-    UserRepository.updateUser(user!);
+    _queueUserSave();
     update();
+  }
+
+  void _queueUserSave() {
+    final currentUser = user;
+    if (currentUser == null) return;
+    _saveQueue = _saveQueue
+        .then((_) => UserRepository.updateUser(currentUser))
+        .then<void>((_) {})
+        .catchError((_) {});
   }
 
   int clickUnKnownButtonCount = 0;
@@ -64,7 +73,7 @@ class UserController extends GetxController {
 
         break;
     }
-    UserRepository.updateUser(user!);
+    _queueUserSave();
     update();
   }
 
@@ -77,7 +86,6 @@ class UserController extends GetxController {
     bool isYokumatiageruWord = true,
     int count = 1,
   }) {
-    print("updateMyWordSavedCount FIX!!!");
     // if (isYokumatiageruWord) {
     //   if (isSaved) {
     //     user.yokumatigaeruMyWords += count;
@@ -99,7 +107,7 @@ class UserController extends GetxController {
     // if (user.yokumatigaeruMyWords < 0) {
     //   user.manualSavedMyWords = 0;
     // }
-    UserRepository.updateUser(user!);
+    _queueUserSave();
 
     update();
   }

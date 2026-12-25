@@ -2,7 +2,7 @@ name: jlpt_jonggack
 description: "A new Flutter project."
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 3.0.10+202602171 # Android Plus = +5 , Nomal = +8
+version: 3.0.11+2026102401 # Android Plus = +5 , Nomal = +8
 
 environment:
   sdk: ^3.7.2
@@ -40,6 +40,7 @@ dependencies:
   flutter_email_sender: ^6.0.3
   toggle_switch:
   intl:
+  timezone:
   logger: ^2.5.0
   package_info_plus: ^8.3.0
   dropdown_button2: ^2.3.9

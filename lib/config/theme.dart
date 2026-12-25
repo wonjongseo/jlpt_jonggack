@@ -26,7 +26,7 @@ class AppThemings {
         fontFamily: AppFonts.gMarket,
       ),
     ),
-    cardTheme: CardTheme(color: AppColors.scaffoldBackground),
+    cardTheme: CardThemeData(color: AppColors.scaffoldBackground),
   );
 
   static final lightTheme2 = ThemeData.light().copyWith(

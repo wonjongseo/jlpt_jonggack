@@ -59,3 +59,15 @@ All-in-one JLPT study app for Japanese, Kanji, and Grammar—learn accurately an
 ・ Grammar clarity through rich explanations and varied examples
 ・ Better recall & writing accuracy with multiple-choice practice and targeted review
 ・ Faster, personalized learning with custom wordbooks
+
+- 3.0.11(2026102401)
+  <en-US>
+  ・ OS 27 support
+  ・ Added subjective kanji quizzes
+  ・ Minor bug fixes
+  </en-US>
+  <ko-KR>
+  ・ OS27 대응
+  ・ 한자 주관식 퀴즈 추가
+  ・ 경미한 버그 수정
+  </ko-KR>
